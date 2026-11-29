@@ -17,7 +17,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, cast
 
 import numpy as np
-import tqdm
 
 import bm25s
 from bm25s import tokenization

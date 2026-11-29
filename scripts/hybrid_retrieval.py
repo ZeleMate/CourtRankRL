@@ -61,7 +61,7 @@ else:
     print("⚠️ HuggingFace token nem található (HUGGINGFACE_TOKEN env var)")
 
 # === Konfiguráció ===
-BASE_PATH = Path(os.getenv("WORKSPACE_PATH", "/Users/zelenyianszkimate/Documents/CourtRankRL"))
+BASE_PATH = Path(os.getenv("WORKSPACE_PATH", Path(__file__).resolve().parents[1]))
 
 # Input fájlok
 CHUNKS_PATH = BASE_PATH / "data" / "processed" / "chunks.jsonl"
@@ -300,7 +300,7 @@ class HybridRetriever:
 
     def __init__(self, base_path=None):
         """Initialize HybridRetriever with paths and models."""
-        self.base_path = Path(base_path or os.getenv("WORKSPACE_PATH", "/Users/zelenyianszkimate/Documents/CourtRankRL"))
+        self.base_path = Path(base_path or os.getenv("WORKSPACE_PATH", Path(__file__).resolve().parents[1]))
 
         # Input fájlok
         self.chunks_path = self.base_path / "data" / "processed" / "chunks.jsonl"

@@ -4,7 +4,6 @@ Qrels validáló script
 Ellenőrzi a qrels fájl formátumát és konzisztenciáját.
 """
 
-import json
 import sys
 from pathlib import Path
 from collections import Counter, defaultdict
