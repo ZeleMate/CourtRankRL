@@ -540,10 +540,6 @@ def process_all_docx_parallel(output_file: Path, resume_mode: bool = False, num_
     print(f"Sikertelen feldolgozások: {error_count:,}")
 
 
-def process_all_documents(resume_mode: bool = False, workers: Optional[int] = None) -> None:
-    process_all_docx_parallel(config.CHUNKS_JSONL, resume_mode=resume_mode, num_workers=workers)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description='CourtRankRL dokumentum feldolgozó')
     parser.add_argument('--resume', action='store_true', help='Folytatás mód – csak a kimaradt fájlokat dolgozza fel')

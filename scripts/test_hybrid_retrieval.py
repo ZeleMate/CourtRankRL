@@ -10,40 +10,12 @@ Vagy interaktív módban:
 """
 
 import sys
-import json
 from pathlib import Path
 
 # Project root hozzáadása a path-hoz
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from scripts.hybrid_retrieval import HybridRetriever, aggregate_chunks_to_docs
-
-
-def load_chunks_for_display(chunks_path: Path, doc_ids: list, limit: int = 5) -> dict:
-    """Betölti a chunk szövegeket megjelenítéshez."""
-    import pandas as pd
-
-    chunk_texts = {}
-    doc_ids_set = set(doc_ids[:limit])
-
-    for chunk_df in pd.read_json(chunks_path, lines=True, chunksize=5000):
-        for _, row in chunk_df.iterrows():
-            chunk_id = row.get('chunk_id', '')
-            # Ellenőrizzük, hogy a chunk a keresett dokumentumhoz tartozik-e
-            doc_id = chunk_id.rsplit('_', 1)[0] if '_' in chunk_id and chunk_id.rsplit('_', 1)[1].isdigit() else chunk_id
-
-            if doc_id in doc_ids_set and doc_id not in chunk_texts:
-                chunk_texts[doc_id] = {
-                    'text': row.get('text', '')[:500] + '...',  # Első 500 karakter
-                    'court': row.get('court', 'N/A'),
-                    'domain': row.get('domain', 'N/A'),
-                    'year': row.get('year', 'N/A'),
-                }
-
-        if len(chunk_texts) >= limit:
-            break
-
-    return chunk_texts
 
 
 def test_single_query(retriever: HybridRetriever, query: str, show_details: bool = True):

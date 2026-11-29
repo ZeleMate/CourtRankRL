@@ -135,14 +135,6 @@ def prepare_training_slates(
 
     return slates
 
-# Backward compatibility wrapper
-def export_slates_for_grpo_training(
-    retriever: HybridRetriever,
-    qrels: Dict[str, Dict[str, int]],
-    output_path: Path
-) -> List[Dict]:
-    """Backward compatibility wrapper for prepare_training_slates()."""
-    return prepare_training_slates(retriever, qrels, output_path)
 
 def load_qrels(qrels_file: Path) -> Dict[str, Dict[str, int]]:
     """Load qrels file for training.

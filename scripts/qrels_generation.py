@@ -18,14 +18,13 @@ Output:
 """
 
 import os
-import json
 from pathlib import Path
 from typing import List, Dict
 
 print("✅ Dependencies betöltve")
 
 # === Konfiguráció ===
-BASE_PATH = Path(os.getenv("WORKSPACE_PATH", "/Users/zelenyianszkimate/Documents/CourtRankRL"))
+BASE_PATH = Path(os.getenv("WORKSPACE_PATH", Path(__file__).resolve().parents[1]))
 
 # Input fájl (az előző szkript outputja)
 INPUT_PATH = BASE_PATH / "data" / "qrels" / "pipeline_results.jsonl"
