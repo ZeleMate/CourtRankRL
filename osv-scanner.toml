@@ -21,3 +21,28 @@ reason = "soupsieve 2.10 (4.x needs Python 3.12+; this project is pinned to 3.11
 id = "GHSA-5cjw-f85j-cv6r"
 ignoreUntil = 2026-12-14
 reason = "tornado open redirect in the local jupyter dev dependencies. The fix (6.6.1, 2026-11-09) is still inside the 7-day uv cooldown; lock it after that."
+
+[[IgnoredVulns]]
+id = "GHSA-x24x-6cph-g679"
+ignoreUntil = 2027-01-23
+reason = "orjson 3.13.0, no fixed release yet. Only bm25s and ranx use it here, for index and result files this project writes itself (a flat vocabulary and parameters); no service parses or returns JSON with it."
+
+[[IgnoredVulns]]
+id = "GHSA-gxwc-9pfr-x84p"
+ignoreUntil = 2027-01-23
+reason = "orjson 3.13.0, no fixed release yet. Only bm25s and ranx use it here, for index and result files this project writes itself (a flat vocabulary and parameters); no service parses or returns JSON with it."
+
+[[IgnoredVulns]]
+id = "GHSA-xx49-6mph-j9xm"
+ignoreUntil = 2027-01-23
+reason = "orjson 3.13.0, no fixed release yet. Only bm25s and ranx use it here, for index and result files this project writes itself (a flat vocabulary and parameters); no service parses or returns JSON with it."
+
+[[IgnoredVulns]]
+id = "GHSA-8w9h-qcf8-jg86"
+ignoreUntil = 2027-01-23
+reason = "orjson 3.13.0, no fixed release yet. Only bm25s and ranx use it here, for index and result files this project writes itself (a flat vocabulary and parameters); no service parses or returns JSON with it."
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+ignoreUntil = 2027-01-23
+reason = "pillow 13.0.0, no fixed release yet. The flaw is a crash in ImageMath division, and neither this project nor any locked package calls ImageMath."
