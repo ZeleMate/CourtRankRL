@@ -9,7 +9,7 @@ Following the OWASP Secrets Management Cheat Sheet: centralise, prefer short-liv
 | `SONARQUBE_TOKEN` | Local environment (keychain), never in the repo | `.mcp.json` | yearly |
 | `TEMPLATE_READ_TOKEN` (only if the template repo is private) | GitHub Actions secret | `template-update.yml` | fine-grained PAT, contents:read on the template repo, ≤ 1 year |
 
-The machine-readable list is `.github/secret-requirements.json`; the GitHub audit reads it.
+The machine-readable list is `.github/secret-requirements.json`; `scripts/bootstrap-github.sh` reads it, and with `--check` reports a needed secret that isn't set.
 
 Publishing to package registries uses **OIDC trusted publishing**: no stored registry tokens.
 
