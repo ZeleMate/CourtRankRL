@@ -26,11 +26,15 @@
       "Read(./**/.env.*)",
       "Read(./**/*.pem)",
       "Read(./**/*.key)",
+      "Edit(**/uv.lock)",
       "mcp__sonarqube__change_sonar_issue_status",
       "mcp__sonarqube__change_security_hotspot_status",
       "mcp__sonarqube__toggle_automatic_analysis",
       "mcp__sonarqube__architecture_set",
       "mcp__sonarqube__create_webhook"
+    ],
+    "ask": [
+      "Edit(./.copier-answers.yml)"
     ]
   },
   "hooks": {
